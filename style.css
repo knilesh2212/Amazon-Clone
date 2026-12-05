@@ -1,7 +1,7 @@
 * {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    border: border-box;
+    box-sizing: border-box;
 }
 
 body {
@@ -19,16 +19,12 @@ body {
     justify-content: space-evenly;
 }
 
-.nav-logo {
-    height: 50px;
-    width: 100px;
-}
-
 .logo {
-    /* background-image: url(assets/amazon_logo.webp); */
-    background-size: cover;
-    height: 50px;
-    width: 100%;
+    display: block;
+    width: 120px;
+    height: 44px;
+    object-fit: cover;
+    object-position: center;
 }
 
 .border {
@@ -62,14 +58,16 @@ body {
 .nav-search {
     display: flex;
     justify-content: space-evenly;
-    width: 950px;
+    flex: 1 1 24rem;
+    min-width: 0;
+    max-width: 950px;
     height: 40px;
     border-radius: 4px;
 }
 
 .search-select {
     background-color: #f3f3f3;
-    width: 50px;
+    flex: 0 0 50px;
     text-align: center;
     border-top-left-radius: 4px;
     border-bottom-left-radius: 4px;
@@ -77,14 +75,18 @@ body {
 }
 
 .search-input {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
+    padding-inline: 10px;
     font-size: 1rem;
     border: none;
 }
 
 
 .search-icon {
-    width: 45px;
+    flex: 0 0 45px;
+    border: 0;
+    cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -95,8 +97,8 @@ body {
     color: #0f1111;
 }
 
-.nav-search:hover {
-    border: 2px solid #febd68;
+.nav-search:focus-within {
+    outline: 2px solid #febd68;
 }
 
 
@@ -257,13 +259,6 @@ ul a {
     align-items: center;
 }
 
-.logo {
-    background-image: url(amazon_logo.webp);
-    background-size: cover;
-    height: 50px;
-    width: 100px;
-}
-
 .foot-panel4 {
     background-color: #0f1111;
     color: white;
@@ -284,4 +279,181 @@ ul a {
     padding: 5px;
     text-align: center;
     font-size: 0.7rem;
+}
+.navbar {
+    gap: 12px;
+    padding-inline: 16px;
+}
+
+.navbar > .border {
+    flex-shrink: 0;
+}
+
+.panel {
+    justify-content: flex-start;
+    gap: 12px;
+    padding-inline: 16px;
+    height: auto;
+}
+
+.panel-all {
+    flex-shrink: 0;
+}
+
+.panel-ops {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.panel-ops a {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 44px;
+    padding-inline: 8px;
+    white-space: nowrap;
+}
+
+.panel-ops p {
+    margin-left: 0;
+}
+
+.hero-section {
+    background-position: center top;
+}
+
+.hero-msg {
+    height: auto;
+    min-height: 40px;
+    padding: 10px 14px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.shop-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px;
+}
+
+.box {
+    width: auto;
+    height: auto;
+    margin: 0;
+    min-width: 0;
+}
+
+.box-img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    background-position: center;
+}
+
+.box-content p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.search-status:not(:empty) {
+    margin: 16px 16px 0;
+}
+
+.foot-panel1 {
+    text-decoration: none;
+}
+
+.foot-panel2 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    height: auto;
+    padding: 24px 16px;
+}
+
+.foot-panel2 ul {
+    margin: 0;
+    padding: 0;
+}
+
+.foot-panel4 {
+    height: auto;
+    min-height: 80px;
+    padding-inline: 12px;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding-block: 8px;
+    }
+
+    .nav-search {
+        order: 1;
+        flex-basis: 100%;
+        max-width: none;
+        height: 44px;
+    }
+
+    .shop-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        gap: 8px;
+        padding-inline: 12px;
+    }
+
+    .nav-address,
+    .nav-return {
+        display: none;
+    }
+
+    .panel {
+        padding-inline: 12px;
+    }
+
+    .hero-section {
+        height: auto;
+        min-height: 210px;
+        padding: 12px;
+    }
+
+    .hero-msg {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .shop-section {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .box {
+        padding-block: 12px 4px;
+    }
+
+    .box-content {
+        margin-inline: 10px;
+    }
+
+    .box-content h2 {
+        font-size: 1rem;
+    }
+
+    .box-img {
+        margin-block: 10px 0;
+    }
+
+    .foot-panel2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }

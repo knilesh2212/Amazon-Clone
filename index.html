@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <meta charset="utf-8">
     <link rel="icon" href="assets/amazon.webp" type="image/webp" sizes="32x32">
     <!-- <link rel="icon" href="amazon.webp" type="image/webp" sizes="32x32"> -->
 
@@ -14,16 +15,13 @@
 
 </head>
 
-<body>
+<body id="top">
     <header>
         <!------------------------------------ (navbar) ---------------------------------------->
         <div class="navbar">
 
-            <!-- <div class="nav-logo border">
-                <div class="logo"></div>
-            </div> -->
             <div class="nav-logo border">
-                <img src="assets/amazon_logo.webp" alt="" class="logo">
+                <img src="assets/amazon_logo.webp" alt="Amazon" class="logo">
             </div>
 
 
@@ -38,23 +36,23 @@
             </div>
 
 
-            <div class="nav-search">
+            <form class="nav-search" role="search">
 
-                <select class="search-select">
+                <select class="search-select" aria-label="Search category">
                     <option>All</option>
                 </select>
 
-                <input type="text" placeholder="Search Amazon" class="search-input">
+                <input type="search" placeholder="Search categories" aria-label="Search categories" class="search-input">
 
-                <div class="search-icon">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </div>
-            </div>
+                <button type="submit" class="search-icon" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+            </form>
 
 
             <div class="nav-signin border">
                 <p><span>Hello, Sign In</span></p>
-                <p class="nav-sec">Accouny & List</p>
+                <p class="nav-sec">Account & Lists</p>
             </div>
 
 
@@ -129,7 +127,8 @@
     </div>
 
     <!------------------------------------ (shop-section) ------------------------------------------>
-    <div class="shop-section">
+    <p class="search-status" role="status"></p>
+    <div class="shop-section" id="categories">
 
         <div class="box1 box">
 
@@ -140,7 +139,7 @@
             </div>
 
         </div>
-        z
+
         <div class="box2 box">
             <div class="box-content">
                 <h2>Clothes</h2>
@@ -205,9 +204,9 @@
     <!------------------------------------ (footer-section) --------------------------------------->
     <footer>
 
-        <div class="foot-panel1" onclick="goToTop()">
+        <a class="foot-panel1" href="#top">
             Back to Top
-        </div>
+        </a>
 
         <div class="foot-panel2">
 
@@ -244,14 +243,14 @@
                 <a>Returns Centre</a>
                 <a>100% Purchase Protection</a>
                 <a>Amazon App Download</a>
-                <a>Help
+                <a>Help</a>
             </ul>
 
         </div>
 
         <div class="foot-panel3">
 
-            <div class="logo"></div>
+            <img src="assets/amazon_logo.webp" alt="Amazon" class="logo">
 
         </div>
 
